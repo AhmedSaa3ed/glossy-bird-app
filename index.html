@@ -331,7 +331,7 @@ document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='sf')
  if(e.target.id==='co'){const ok=['f1','f2','f4'].every(i=>$('#'+i).value.trim());$('#err').hidden=ok;if(!ok)return;cart=[];save('gb_cart2',cart);hist=[];go('done',{no:Math.floor(10000+Math.random()*89999)},false)}});
 fetch('products.json').then(r=>r.json()).then(d=>{
  P=d.map(x=>{const code=(x.t.match(/GB[-\s]?\d+[A-Za-z0-9-]*/i)||[x.code||''])[0].replace(/\s/,'').toUpperCase();
-  const n=x.t.replace(/\s*GB[-\s]?\d+[A-Za-z0-9-]*\s*/ig,' ').replace(/\(\s*\)/g,'').replace(/\s+/g,' ').trim()||x.t;
+  const n=x.t.replace(/\s*GB[-\s]?\d+[A-Za-z0-9-]*\s*/ig,' ').replace(/\(\s*\)/g,'').replace(/["”]/g,'').replace(/\s+/g,' ').trim()||x.t;
   const inch=(x.sz.join(' ').match(/(\d{2})\s*\(INCH\)/)||x.t.match(/مقاس\s*(\d{2})/)||[])[1]||null;
   const sz=x.sz.map(s=>s.replace(/(\d+)\s*\(INCH\)/,'$1 بوصة').replace(/\(standard\)/i,'').replace(/^(\w+)\s*\(\1\)$/,'$1').replace(/\s*\(مل\)/,'').replace(/(\d)(مل)/,'$1 $2').trim());
   const subl=(x.sub||'').match(/للأولاد/)?'أولاد':(x.sub||'').match(/للبنات/)?'بنات':(x.c.includes('travel')?((x.sub||'').match(/PP/)?'PP':(x.sub||'').match(/قماش/)?'قماش':''):'');
